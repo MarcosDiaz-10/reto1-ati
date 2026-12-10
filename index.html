@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ATI[UCV]Log 2026-2</title>
+
+    <!-- Icono de la facultad -->
+    <link rel="icon" sizes="32x32" href="icon/cropped-logonuevo-32x32.png">
+    <link rel="icon" sizes="192x192" href="icon/cropped-logonuevo-192x192.png">
+
+    <style>
+        /* El @import siempre debe ir de primero dentro de <style> */
+        @import url("css/_theme.css");
+
+        /* ---------- General ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--primary-font);
+            background-color: var(--grey-50);
+            color: var(--grey-800);
+        }
+
+        /* ---------- Header y nav ---------- */
+        header {
+            background-color: var(--main-color);
+            border-bottom: 2px solid var(--grey-200);   /* línea que separa el header */
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 15px 30px;
+        }
+
+        /* Opción 1: logo ATI[UCV]Log */
+        .logo {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .logo small {
+            font-size: 1rem;          /* [UCV] más pequeño */
+            font-weight: normal;
+        }
+
+        /* Opción 2: formulario de búsqueda */
+        .buscador {
+            display: flex;
+        }
+
+        .buscador input {
+            width: 240px;
+            padding: 7px 12px;
+            border: none;
+            border-radius: 20px 0 0 20px;
+            font-family: var(--primary-font);
+            font-size: 0.8rem;
+            outline: none;
+        }
+
+        .buscador button {
+            padding: 7px 28px;
+            border: none;
+            border-radius: 0 20px 20px 0;
+            background-color: var(--accent-color);
+            color: var(--white);
+            font-family: var(--primary-font);
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+
+        /* Opción 3: icono de usuario */
+        .usuario {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+        }
+
+        .usuario img {
+            width: 22px;
+        }
+
+        /* ---------- Section: listado ---------- */
+        section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 25px 30px 30px;
+        }
+
+        section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+        }
+
+        .listado {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .tarjeta {
+            width: 30%;
+            background-color: var(--white);
+            border-radius: 10px;
+            border-bottom: 10px solid var(--main-color);   /* barra inferior */
+            overflow: hidden;
+        }
+
+        .tarjeta img {
+            display: block;
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .tarjeta p {
+            padding: 12px 10px;
+            font-size: 0.85rem;
+            color: var(--black);
+        }
+
+        /* ---------- Footer ---------- */
+        footer {
+            border-top: 2px solid var(--grey-200);   /* línea que separa el footer */
+            padding: 25px 0 40px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--grey-200);
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="logo" href="index.html">ATI<small>[UCV]</small>Log</a>
+
+            <form class="buscador">
+                <input type="text" name="nombre" placeholder="Nombre...">
+                <button type="submit">Buscar</button>
+            </form>
+
+            <a class="usuario" href="#">
+                <img src="icon/userIcon.svg" alt="Usuario">
+            </a>
+        </nav>
+    </header>
+
+    <section>
+        <h2>Semestre 2026-1</h2>
+
+        <ul class="listado">
+            <li class="tarjeta">
+                <img src="31703888/31703888.jpg" alt="Marcos Díaz">
+                <p>Marcos Díaz</p>
+            </li>
+            <li class="tarjeta">
+                <img src="Dummies/Dummy1.png" alt="Helena Torres">
+                <p>Helena Torres</p>
+            </li>
+            <li class="tarjeta">
+                <img src="Dummies/Dummy2.png" alt="Carlos Blanco">
+                <p>Carlos Blanco</p>
+            </li>
+            <li class="tarjeta">
+                <img src="Dummies/Dummy3.png" alt="Juan Gutiérrez">
+                <p>Juan Gutiérrez</p>
+            </li>
+            <li class="tarjeta">
+                <img src="Dummies/Dummy4.png" alt="Isabel Contreras">
+                <p>Isabel Contreras</p>
+            </li>
+            <li class="tarjeta">
+                <img src="Dummies/Dummy5.png" alt="Gabriel Vargas">
+                <p>Gabriel Vargas</p>
+            </li>
+        </ul>
+    </section>
+
+    <footer>
+        <p>Copyright © 2026 Escuela de computación - ATI. Todos los derechos reservados</p>
+    </footer>
+</body>
+</html>
