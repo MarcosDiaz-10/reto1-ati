@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", iniciar);
 function iniciar() {
     cargarScript(`conf/config${idioma}.json`).then(function () {
         cargarConfiguracion();
-        mostrarPerfiles(profiles);
+        configurarBuscador();
     });
 }
 
@@ -73,4 +73,51 @@ function crearTarjeta(perfil) {
     });
 
     return tarjeta;
+}
+
+function configurarBuscador() {
+    const campo = document.getElementById("busqueda");
+    const consulta = parametros.get("query") || "";
+
+    campo.value = consulta;
+    filtrarPerfiles(consulta);
+
+    campo.addEventListener("input", function () {
+        filtrarPerfiles(campo.value);
+    });
+
+    document.getElementById("buscador").addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        filtrarPerfiles(campo.value);
+    });
+}
+
+function normalizar(texto) {
+    return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+}
+
+function filtrarPerfiles(consulta) {
+    const texto = normalizar(consulta);
+
+    const encontrados = profiles.filter(function (perfil) {
+        return normalizar(perfil.name).includes(texto);
+    });
+
+    mostrarPerfiles(encontrados);
+    mostrarMensaje(encontrados.length === 0 ? consulta : null);
+}
+
+function mostrarMensaje(consulta) {
+    const mensaje = document.getElementById("mensaje");
+
+    if (consulta === null) {
+        mensaje.replaceChildren();
+        return;
+    }
+
+    const [antes, despues = ""] = config.noResults.split("[query]");
+    const resaltado = document.createElement("strong");
+    resaltado.textContent = consulta.trim();
+
+    mensaje.replaceChildren(antes, resaltado, despues);
 }

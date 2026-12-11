@@ -116,6 +116,16 @@ nav {
     list-style: none;
 }
 
+.sin-resultados {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--accent-color);
+}
+
+.sin-resultados:empty {
+    display: none;
+}
+
 .tarjeta {
     background-color: var(--white);
     border-radius: 10px;

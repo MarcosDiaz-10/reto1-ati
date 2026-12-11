@@ -13,6 +13,7 @@ function iniciar() {
     cargarScript(`conf/config${idioma}.json`)
         .then(function () {
             cargarConfiguracion();
+            configurarBuscador();
             return cargarScript(`${cedula}/profile.json`);
         })
         .then(mostrarPerfil)
@@ -54,6 +55,14 @@ function cargarConfiguracion() {
     document.getElementById("btnBuscar").textContent = config.search;
     document.getElementById("usuario").title = config.profile;
     document.getElementById("copyright").textContent = config.copyRight;
+}
+
+function configurarBuscador() {
+    document.getElementById("buscador").addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        const consulta = document.getElementById("busqueda").value.trim();
+        window.location.href = conIdioma(`index.html?query=${encodeURIComponent(consulta)}`);
+    });
 }
 
 function comoLista(valor) {
