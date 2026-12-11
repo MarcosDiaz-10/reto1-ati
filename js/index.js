@@ -1,14 +1,44 @@
+const parametros = new URLSearchParams(window.location.search);
+const idioma = obtenerIdioma();
+
 document.addEventListener("DOMContentLoaded", iniciar);
 
 function iniciar() {
-    cargarConfiguracion();
-    mostrarPerfiles(profiles);
+    cargarScript(`conf/config${idioma}.json`).then(function () {
+        cargarConfiguracion();
+        mostrarPerfiles(profiles);
+    });
+}
+
+function obtenerIdioma() {
+    const lang = (parametros.get("lang") || "ES").toUpperCase();
+    return ["ES", "EN", "PT"].includes(lang) ? lang : "ES";
+}
+
+function conIdioma(url) {
+    if (!parametros.has("lang")) {
+        return url;
+    }
+    const separador = url.includes("?") ? "&" : "?";
+    return `${url}${separador}lang=${idioma}`;
+}
+
+function cargarScript(ruta) {
+    return new Promise(function (resolver, rechazar) {
+        const script = document.createElement("script");
+        script.src = ruta;
+        script.onload = resolver;
+        script.onerror = rechazar;
+        document.head.appendChild(script);
+    });
 }
 
 function cargarConfiguracion() {
     const [inicio, centro, fin] = config.site;
 
+    document.documentElement.lang = idioma.toLowerCase();
     document.getElementById("logo").innerHTML = `${inicio}<small>${centro}</small>${fin}`;
+    document.getElementById("logo").href = conIdioma("index.html");
     document.getElementById("busqueda").placeholder = `${config.name}...`;
     document.getElementById("btnBuscar").textContent = config.search;
     document.getElementById("usuario").title = config.profile;
@@ -39,7 +69,7 @@ function crearTarjeta(perfil) {
     `;
 
     tarjeta.addEventListener("click", function () {
-        window.location.href = `profile.html?ci=${perfil.ci}`;
+        window.location.href = conIdioma(`profile.html?ci=${perfil.ci}`);
     });
 
     return tarjeta;

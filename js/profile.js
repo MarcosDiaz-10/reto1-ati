@@ -1,21 +1,37 @@
 const parametros = new URLSearchParams(window.location.search);
 const cedula = parametros.get("ci");
+const idioma = obtenerIdioma();
 
 document.addEventListener("DOMContentLoaded", iniciar);
 
 function iniciar() {
-    cargarConfiguracion();
-
     if (!cedula) {
-        window.location.href = "index.html";
+        window.location.href = conIdioma("index.html");
         return;
     }
 
-    cargarScript(`${cedula}/profile.json`)
+    cargarScript(`conf/config${idioma}.json`)
+        .then(function () {
+            cargarConfiguracion();
+            return cargarScript(`${cedula}/profile.json`);
+        })
         .then(mostrarPerfil)
         .catch(function () {
-            window.location.href = "index.html";
+            window.location.href = conIdioma("index.html");
         });
+}
+
+function obtenerIdioma() {
+    const lang = (parametros.get("lang") || "ES").toUpperCase();
+    return ["ES", "EN", "PT"].includes(lang) ? lang : "ES";
+}
+
+function conIdioma(url) {
+    if (!parametros.has("lang")) {
+        return url;
+    }
+    const separador = url.includes("?") ? "&" : "?";
+    return `${url}${separador}lang=${idioma}`;
 }
 
 function cargarScript(ruta) {
@@ -31,7 +47,9 @@ function cargarScript(ruta) {
 function cargarConfiguracion() {
     const [inicio, centro, fin] = config.site;
 
+    document.documentElement.lang = idioma.toLowerCase();
     document.getElementById("logo").innerHTML = `${inicio}<small>${centro}</small>${fin}`;
+    document.getElementById("logo").href = conIdioma("index.html");
     document.getElementById("busqueda").placeholder = `${config.name}...`;
     document.getElementById("btnBuscar").textContent = config.search;
     document.getElementById("usuario").title = config.profile;
