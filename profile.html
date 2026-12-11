@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="icon" sizes="32x32" href="icon/cropped-logonuevo-32x32.png">
+    <link rel="icon" sizes="192x192" href="icon/cropped-logonuevo-192x192.png">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a class="logo" id="logo" href="index.html"></a>
+
+            <form class="buscador" id="buscador">
+                <input type="text" id="busqueda" name="nombre">
+                <button type="submit" id="btnBuscar"></button>
+            </form>
+
+            <a class="usuario" id="usuario" href="#">
+                <img src="icon/userIcon.svg" alt="">
+            </a>
+
+            <button class="menu" id="menu" type="button">
+                <img src="icon/menuIcon.svg" alt="">
+            </button>
+        </nav>
+    </header>
+
+    <section class="perfil">
+        <div class="foto">
+            <picture>
+                <source id="fotoGrande" media="(min-width: 769px)">
+                <img id="foto" alt="">
+            </picture>
+        </div>
+
+        <div class="datos">
+            <h1 id="nombre"></h1>
+
+            <p class="descripcion" id="descripcion"></p>
+
+            <table class="tabla-datos">
+                <tr>
+                    <td id="colorTexto"></td>
+                    <td id="color"></td>
+                </tr>
+                <tr>
+                    <td id="libroTexto"></td>
+                    <td id="libro"></td>
+                </tr>
+                <tr>
+                    <td id="musicaTexto"></td>
+                    <td id="musica"></td>
+                </tr>
+                <tr>
+                    <td id="videojuegoTexto"></td>
+                    <td id="videojuego"></td>
+                </tr>
+                <tr class="negrita">
+                    <td id="lenguajesTexto"></td>
+                    <td id="lenguajes"></td>
+                </tr>
+            </table>
+
+            <p class="contacto" id="contacto"></p>
+        </div>
+    </section>
+
+    <footer>
+        <p id="copyright"></p>
+    </footer>
+</body>
+</html>

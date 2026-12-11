@@ -7,65 +7,36 @@
     <link rel="icon" sizes="32x32" href="icon/cropped-logonuevo-32x32.png">
     <link rel="icon" sizes="192x192" href="icon/cropped-logonuevo-192x192.png">
     <link rel="stylesheet" href="css/style.css">
+    <script src="conf/configES.json"></script>
+    <script src="js/index.js"></script>
 </head>
 <body>
     <header>
         <nav>
-            <a class="logo" href="index.html">ATI<small>[UCV]</small>Log</a>
+            <a class="logo" id="logo" href="index.html"></a>
 
-            <form class="buscador">
-                <input type="text" name="nombre" placeholder="Nombre...">
-                <button type="submit">Buscar</button>
+            <form class="buscador" id="buscador">
+                <input type="text" id="busqueda" name="nombre">
+                <button type="submit" id="btnBuscar"></button>
             </form>
 
-            <a class="usuario" href="#">
-                <img src="icon/userIcon.svg" alt="Usuario">
+            <a class="usuario" id="usuario" href="#">
+                <img src="icon/userIcon.svg" alt="">
             </a>
 
-            <button class="menu" type="button">
-                <img src="icon/menuIcon.svg" alt="Menú">
+            <button class="menu" id="menu" type="button">
+                <img src="icon/menuIcon.svg" alt="">
             </button>
         </nav>
     </header>
 
     <section class="semestre">
-        <h2>Semestre 2026-1</h2>
-
-        <ul class="listado">
-            <li class="tarjeta">
-                <a href="31703888/profile.html">
-                    <picture>
-                        <source media="(min-width: 769px)" srcset="31703888/31703888Big.jpg">
-                        <img src="31703888/31703888Small.jpg" alt="Marcos Díaz">
-                    </picture>
-                    <p>Marcos Díaz</p>
-                </a>
-            </li>
-            <li class="tarjeta">
-                <img src="Dummies/Dummy1.png" alt="Helena Torres">
-                <p>Helena Torres</p>
-            </li>
-            <li class="tarjeta">
-                <img src="Dummies/Dummy2.png" alt="Carlos Blanco">
-                <p>Carlos Blanco</p>
-            </li>
-            <li class="tarjeta">
-                <img src="Dummies/Dummy3.png" alt="Juan Gutiérrez">
-                <p>Juan Gutiérrez</p>
-            </li>
-            <li class="tarjeta">
-                <img src="Dummies/Dummy4.png" alt="Isabel Contreras">
-                <p>Isabel Contreras</p>
-            </li>
-            <li class="tarjeta">
-                <img src="Dummies/Dummy5.png" alt="Gabriel Vargas">
-                <p>Gabriel Vargas</p>
-            </li>
-        </ul>
+        <h2 id="semestre"></h2>
+        <ul class="listado" id="listado"></ul>
     </section>
 
     <footer>
-        <p>Copyright © 2026 Escuela de computación - ATI. Todos los derechos reservados</p>
+        <p id="copyright"></p>
     </footer>
 </body>
 </html>
