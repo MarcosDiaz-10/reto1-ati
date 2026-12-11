@@ -4,11 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ATI[UCV]Log 2026-2</title>
-
     <link rel="icon" sizes="32x32" href="icon/cropped-logonuevo-32x32.png">
     <link rel="icon" sizes="192x192" href="icon/cropped-logonuevo-192x192.png">
-
-    
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -24,6 +21,10 @@
             <a class="usuario" href="#">
                 <img src="icon/userIcon.svg" alt="Usuario">
             </a>
+
+            <button class="menu" type="button">
+                <img src="icon/menuIcon.svg" alt="Menú">
+            </button>
         </nav>
     </header>
 
@@ -33,7 +34,10 @@
         <ul class="listado">
             <li class="tarjeta">
                 <a href="31703888/profile.html">
-                    <img src="31703888/31703888.jpg" alt="Marcos Díaz">
+                    <picture>
+                        <source media="(min-width: 769px)" srcset="31703888/31703888Big.jpg">
+                        <img src="31703888/31703888Small.jpg" alt="Marcos Díaz">
+                    </picture>
                     <p>Marcos Díaz</p>
                 </a>
             </li>
