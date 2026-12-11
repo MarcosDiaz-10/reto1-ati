@@ -1,0 +1,17 @@
+const profiles = [
+    {
+        "ci": "31703888",
+        "image_ext": ".jpg",
+        "name": "Marcos Díaz"
+    },
+    {
+        "ci": "29765263",
+        "image_ext": ".jpg",
+        "name": "Sofía Marcano"
+    },
+    {
+        "ci": "14444733",
+        "image_ext": ".jpg",
+        "name": "María Paula Herrero"
+    }
+]

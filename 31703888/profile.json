@@ -1,0 +1,14 @@
+const profile = {
+	"name":"Marcos Díaz",
+	"description":"Soy Marcos Díaz, estudiante de Computación y analista de seguridad en el área de ciberseguridad. Actualmente curso el séptimo semestre de la carrera y me apasiona el área en la que trabajo.",
+	"color": "Vinotinto",
+	"book": ["La Biblia"],
+	"music": ["Salsa"],
+	"video_game": ["FIFA"],
+	"language":["Python", "JavaScript", "Rust", "Bash", "SQL"],
+	"email":"diazelhalabimarcosa@gmail.com",
+	"ci":"31703888",
+	"gender": "masculino",
+	"birth_date":"10/03/2005",
+	"image_ext": ".jpg"
+}
