@@ -14,6 +14,7 @@ function iniciar() {
         .then(function () {
             cargarConfiguracion();
             configurarBuscador();
+            configurarMenu();
             return cargarScript(`${cedula}/profile.json`);
         })
         .then(mostrarPerfil)
@@ -54,6 +55,7 @@ function cargarConfiguracion() {
     document.getElementById("busqueda").placeholder = `${config.name}...`;
     document.getElementById("btnBuscar").textContent = config.search;
     document.getElementById("usuario").title = config.profile;
+    document.getElementById("usuarioTexto").textContent = config.profile;
     document.getElementById("copyright").textContent = config.copyRight;
 }
 
@@ -110,4 +112,14 @@ function mostrarContacto() {
     enlace.textContent = profile.email;
 
     document.getElementById("contacto").replaceChildren(antes, enlace, despues);
+}
+
+function configurarMenu() {
+    const boton = document.getElementById("menu");
+    const nav = boton.closest("nav");
+
+    boton.addEventListener("click", function () {
+        const abierto = nav.classList.toggle("abierto");
+        boton.setAttribute("aria-expanded", abierto);
+    });
 }

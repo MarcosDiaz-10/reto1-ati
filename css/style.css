@@ -75,6 +75,19 @@ nav {
 .usuario {
     display: flex;
     align-items: center;
+    gap: 12px;
+    color: var(--white);
+    text-decoration: none;
+}
+
+.usuario-texto {
+    display: none;
+    font-size: 1.1rem;
+}
+
+.usuario-icono {
+    display: flex;
+    align-items: center;
     justify-content: center;
     width: 45px;
     height: 45px;
@@ -82,7 +95,7 @@ nav {
     background-color: var(--accent-color);
 }
 
-.usuario img {
+.usuario-icono img {
     width: 22px;
 }
 
@@ -320,6 +333,38 @@ footer {
 
     .menu {
         display: block;
+    }
+
+    .logo {
+        order: 1;
+    }
+
+    .menu {
+        order: 2;
+    }
+
+    .buscador {
+        order: 3;
+    }
+
+    .usuario {
+        order: 4;
+    }
+
+    nav.abierto .buscador,
+    nav.abierto .usuario {
+        display: flex;
+        flex-basis: 100%;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    nav.abierto .usuario {
+        justify-content: flex-end;
+    }
+
+    nav.abierto .usuario-texto {
+        display: inline;
     }
 
     .semestre {

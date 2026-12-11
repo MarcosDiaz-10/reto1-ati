@@ -7,6 +7,7 @@ function iniciar() {
     cargarScript(`conf/config${idioma}.json`).then(function () {
         cargarConfiguracion();
         configurarBuscador();
+        configurarMenu();
     });
 }
 
@@ -42,6 +43,7 @@ function cargarConfiguracion() {
     document.getElementById("busqueda").placeholder = `${config.name}...`;
     document.getElementById("btnBuscar").textContent = config.search;
     document.getElementById("usuario").title = config.profile;
+    document.getElementById("usuarioTexto").textContent = config.profile;
     document.getElementById("semestre").textContent = config.semester;
     document.getElementById("copyright").textContent = config.copyRight;
 }
@@ -120,4 +122,14 @@ function mostrarMensaje(consulta) {
     resaltado.textContent = consulta.trim();
 
     mensaje.replaceChildren(antes, resaltado, despues);
+}
+
+function configurarMenu() {
+    const boton = document.getElementById("menu");
+    const nav = boton.closest("nav");
+
+    boton.addEventListener("click", function () {
+        const abierto = nav.classList.toggle("abierto");
+        boton.setAttribute("aria-expanded", abierto);
+    });
 }
